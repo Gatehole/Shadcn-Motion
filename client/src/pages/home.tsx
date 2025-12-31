@@ -202,7 +202,7 @@ function BlinkingGrid() {
       {cells.map((cell) => (
         <motion.div
           key={cell.id}
-          className="rounded-sm bg-[#2D5A4A]"
+          className="rounded-sm bg-white"
           initial={{ opacity: cell.opacity }}
           animate={{ 
             opacity: [cell.opacity, cell.opacity + 0.4, cell.opacity],
