@@ -1,143 +1,136 @@
 # ShadowSpend Design Guidelines
 
 ## Design Approach
-**Reference-Based:** Inspired by Stripe's clarity + Coinbase's trust-building + modern crypto platforms (Phantom, Rainbow). Dark theme with monospace typography creates technical credibility while maintaining accessibility for mainstream users.
+**Reference-Based:** Inspired by Plasma's clean minimal aesthetic - light backgrounds, bold typography, colorful accent blocks, and generous whitespace. Modern, professional fintech feel.
 
 **Core Principles:**
-- Trust through transparency: Clear information hierarchy, no hidden details
-- Speed perception: Minimal friction, instant visual feedback
-- Technical sophistication: Monospace font reinforces security/crypto authenticity
-- Scannable content: Users should grasp value in seconds
+- Clean and minimal: White space is a design element
+- Bold simplicity: Large typography, simple layouts
+- Color as accent: Use color blocks strategically for visual interest
+- Trust through clarity: Professional, institutional aesthetic
+
+---
+
+## Color Palette
+
+**Primary Colors:**
+- Background: Pure white (#FFFFFF)
+- Foreground: Near-black (#111111)
+- Primary accent: Deep teal/forest (#2D5A4A)
+- Primary foreground: White (#FFFFFF)
+
+**Accent Colors (for color blocks):**
+- Teal: #2D5A4A (primary accent)
+- Mint: #7BC9A6 (light green)
+- Olive: #8B8B4B (gold/olive)
+- Orange: #FF6B35
+- Blue: #0066FF
+- Cream: #F5F5DC
+
+**Neutrals:**
+- Light gray: #F5F5F5 (card backgrounds, sections)
+- Border: #E5E5E5
+- Muted text: #666666
 
 ---
 
 ## Typography
 
 **Font Stack:**
-- Primary: JetBrains Mono (all text)
-- Fallback: 'Courier New', monospace
+- Primary: Inter (clean sans-serif)
+- Fallback: system-ui, -apple-system, sans-serif
 
 **Hierarchy:**
-- Hero Headline: text-5xl md:text-7xl, font-bold, leading-tight
-- Section Headers: text-3xl md:text-5xl, font-bold
+- Hero Headline: text-4xl md:text-6xl, font-bold, leading-tight
+- Section Headers: text-3xl md:text-4xl, font-bold
 - Subheadings: text-xl md:text-2xl, font-medium
 - Body: text-base md:text-lg, font-normal, leading-relaxed
-- Captions/Labels: text-sm md:text-base, font-light
-- Code/Numbers: text-sm, font-mono (inherent), opacity-90
+- Captions/Labels: text-sm, text-muted-foreground
+- Stats/Numbers: text-4xl md:text-5xl, font-bold
 
 **Treatment:**
-- Letter spacing: tracking-tight for headlines, tracking-normal for body
-- Line height: Generous (leading-relaxed) for readability despite monospace
+- Letter spacing: tracking-tight for headlines
+- Line height: leading-tight for headlines, leading-relaxed for body
 
 ---
 
 ## Layout System
 
-**Spacing Scale:** Tailwind units 4, 8, 12, 16, 24, 32
-- Component padding: p-8 to p-12
-- Section vertical spacing: py-24 md:py-32
-- Content gaps: gap-8 to gap-16
-- Container: max-w-7xl with px-8
+**Spacing Scale:** Generous whitespace
+- Section vertical spacing: py-20 md:py-32
+- Content gaps: gap-6 to gap-12
+- Container: max-w-7xl with px-6 md:px-8
 
 **Grid Strategy:**
-- Features: grid-cols-1 md:grid-cols-2 lg:grid-cols-3, gap-8
-- How It Works: grid-cols-1 md:grid-cols-5 (5 steps), gap-6
-- Pricing: Single responsive table, sticky header on scroll
-- Benefits: grid-cols-1 md:grid-cols-2 lg:grid-cols-4, gap-6
+- Features: Color block grid, various sizes
+- Stats: Simple horizontal row with large numbers
+- Partners: Logo row with minimal styling
+- Newsletter: Split layout with colored background
 
 ---
 
 ## Component Library
 
 **Navigation:**
-- Sticky header, backdrop-blur-xl, border-b border-white/10
-- Logo left, CTA buttons right
-- Mobile: hamburger menu with slide-in overlay
+- Clean white/transparent header
+- Simple text links (no underlines, hover: text-foreground)
+- Right-aligned dark CTA button
+- Logo left with simple icon
 
 **Hero Section:**
-- Full-width container with large background image (abstract crypto/security visual - circuits, encrypted data patterns, dark gradients)
-- Centered content with max-w-4xl
-- Headline + Subheadline + dual CTA buttons
-- Key value statements below in 3-column grid (icons + text)
-- Buttons on image: backdrop-blur-md, bg-white/10, border border-white/20
+- Full-viewport background image with dark gradient wash
+- Centered white text over image
+- Navigation overlays hero (transparent)
+- Simple CTA buttons
 
 **Feature Cards:**
-- shadcn/ui Card component
-- Icon top (lucide-react icons), title, description
-- Subtle border: border-white/10
-- Hover: border-white/20 transition
+- Color block tiles in grid layout
+- Icons on colored backgrounds
+- Mix of sizes for visual interest
+- No borders, solid color fills
 
-**How It Works:**
-- 5-step horizontal flow (desktop), vertical stack (mobile)
-- Numbered indicators (large, bold numbers)
-- Step cards with connector lines between them
-- Icons for each step
+**Stats Section:**
+- Large bold numbers
+- Small labels below
+- Clean horizontal layout
+- Optional icons above numbers
 
-**Pricing Table:**
-- shadcn/ui Table component
-- Sticky header row
-- Highlighted "Verified" column with subtle bg-white/5
-- Mobile: cards instead of table rows
-
-**CTA Sections:**
-- Full-width with py-24
-- Centered headline + dual buttons
-- Optional: background gradient overlay
-
-**FAQ:**
-- shadcn/ui Accordion component
-- 3 questions expanded by default
-- Minimal styling, focus on readability
+**Newsletter/CTA:**
+- Teal (#2D5A4A) background section
+- White text
+- Simple email input + button
+- Full-width section
 
 **Footer:**
-- Multi-column layout: Logo/tagline, Quick Links, Legal, Newsletter signup
-- Social icons, copyright
-- border-t border-white/10
-
----
-
-## Images
-
-**Hero Background:**
-- Large, high-quality abstract visual
-- Suggestions: Encrypted data streams, circuit board patterns in dark blue/purple hues, abstract crypto network visualization
-- Treatment: opacity-30 to opacity-50, blend with black background
-- Position: background, center cover
-
-**Feature Section:**
-- Optional: Small illustrative icons for each feature (card, lock, globe symbols)
-- Use lucide-react icon library, size-12 to size-16
-
-**How It Works:**
-- Icon-based step indicators (no photos needed)
-- Consider: visual flow diagram/arrow connectors between steps
+- Light gray or white background
+- Multi-column link layout
+- Clean, minimal styling
+- System status indicator optional
 
 ---
 
 ## Animations
 
 **Minimal, Purposeful:**
-- Framer Motion fade-in on scroll for sections
-- Card hover: subtle scale (1.02) + border glow
-- Button hover: handled by shadcn/ui default states
-- Navigation: smooth slide-in for mobile menu
-- Avoid: excessive parallax, floating elements, distracting effects
+- Framer Motion fade-in on scroll
+- Subtle transitions (0.3s ease)
+- No excessive effects
+- Hover: slight elevation/shadow on cards
 
 ---
 
 ## Accessibility
 
-- Maintain 4.5:1 contrast ratio (white on black exceeds this)
-- Focus states: ring-2 ring-white/50
+- High contrast (dark text on light backgrounds)
+- Focus states: ring-2 ring-primary
 - Keyboard navigation for all interactive elements
 - ARIA labels for icon-only buttons
-- Screen reader-friendly table headers
 
 ---
 
 ## Production Notes
 
-- Responsive breakpoints: mobile-first, md: (768px), lg: (1024px), xl: (1280px)
-- Performance: Lazy load below-fold images, optimize hero background
-- SEO: Semantic HTML (header, main, section, footer), meta descriptions, proper heading hierarchy
-- shadcn/ui components: Button, Card, Table, Accordion, Sheet (mobile nav)
+- Responsive breakpoints: mobile-first, md: (768px), lg: (1024px)
+- Light mode only (no dark theme toggle needed)
+- SEO: Semantic HTML, proper heading hierarchy
+- shadcn/ui components adapted for light theme
