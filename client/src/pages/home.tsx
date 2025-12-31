@@ -172,11 +172,19 @@ function Navigation() {
 
 function BlinkingGrid() {
   const [cells, setCells] = useState<{ id: number; opacity: number; delay: number }[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   
   useEffect(() => {
     const gridCells = [];
-    const cols = 20;
-    const rows = 12;
+    const cols = isMobile ? 8 : 20;
+    const rows = isMobile ? 10 : 12;
     for (let i = 0; i < cols * rows; i++) {
       gridCells.push({
         id: i,
@@ -185,14 +193,18 @@ function BlinkingGrid() {
       });
     }
     setCells(gridCells);
-  }, []);
+  }, [isMobile]);
 
   return (
-    <div className="absolute inset-0 grid grid-cols-[repeat(20,1fr)] grid-rows-[repeat(12,1fr)] gap-1 p-2">
+    <div className={`absolute inset-0 grid gap-2 md:gap-1 p-3 md:p-2 ${
+      isMobile 
+        ? 'grid-cols-[repeat(8,1fr)] grid-rows-[repeat(10,1fr)]' 
+        : 'grid-cols-[repeat(20,1fr)] grid-rows-[repeat(12,1fr)]'
+    }`}>
       {cells.map((cell) => (
         <motion.div
           key={cell.id}
-          className="rounded-sm bg-white"
+          className="rounded-md md:rounded-sm bg-white"
           initial={{ opacity: cell.opacity }}
           animate={{ 
             opacity: [cell.opacity, cell.opacity + 0.4, cell.opacity],
