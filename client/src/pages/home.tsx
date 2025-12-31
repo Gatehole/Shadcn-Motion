@@ -364,6 +364,12 @@ function SmallIconRow() {
 }
 
 function FeaturesDetailSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+
   const features = [
     {
       icon: Fingerprint,
@@ -420,31 +426,60 @@ function FeaturesDetailSection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group"
-              data-testid={`card-feature-${index}`}
-            >
-              <div className={`w-12 h-12 ${feature.color} flex items-center justify-center mb-4`}>
-                <feature.icon className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2" data-testid={`text-feature-title-${index}`}>
-                {feature.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`text-feature-desc-${index}`}>
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
+        <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {features.map((feature, index) => {
+            const start = 0.1 + index * 0.06;
+            const end = start + 0.12;
+            
+            return (
+              <FeatureCard
+                key={index}
+                scrollYProgress={scrollYProgress}
+                start={start}
+                end={end}
+                feature={feature}
+                index={index}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
+  );
+}
+
+function FeatureCard({ 
+  scrollYProgress, 
+  start, 
+  end, 
+  feature, 
+  index 
+}: { 
+  scrollYProgress: any; 
+  start: number; 
+  end: number; 
+  feature: { icon: any; title: string; description: string; color: string }; 
+  index: number;
+}) {
+  const opacity = useTransform(scrollYProgress, [start, end, 0.7, 0.85], [0, 1, 1, 0]);
+  const y = useTransform(scrollYProgress, [start, end], [30, 0]);
+
+  return (
+    <motion.div
+      style={{ opacity, y }}
+      className="group"
+      data-testid={`card-feature-${index}`}
+    >
+      <div className={`w-12 h-12 ${feature.color} flex items-center justify-center mb-4`}>
+        <feature.icon className="w-6 h-6 text-white" />
+      </div>
+      <h3 className="text-lg font-semibold mb-2" data-testid={`text-feature-title-${index}`}>
+        {feature.title}
+      </h3>
+      <p className="text-muted-foreground text-sm leading-relaxed" data-testid={`text-feature-desc-${index}`}>
+        {feature.description}
+      </p>
+    </motion.div>
   );
 }
 
