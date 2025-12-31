@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -22,7 +22,7 @@ import {
   Repeat,
   Timer,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -249,23 +249,7 @@ function AboutSection() {
               Create disposable virtual cards from your crypto in minutes. We combine privacy-first verification and selective disclosure to let you spend crypto without oversharing personal data.
             </p>
             
-            <div className="grid grid-cols-5 gap-2">
-              {[
-                { bg: "bg-[#2D5A4A]", icon: <Fingerprint className="w-6 h-6 text-white" /> },
-                { bg: "bg-[#2D5A4A]", icon: <Shield className="w-6 h-6 text-white" /> },
-                { bg: "bg-[#7BC9A6]", icon: <Lock className="w-6 h-6 text-white" /> },
-                { bg: "bg-[#0066FF]", icon: <FileCheck className="w-6 h-6 text-white" /> },
-                { bg: "bg-[#111]", icon: <CreditCard className="w-6 h-6 text-white" /> },
-              ].map((item, index) => (
-                <div 
-                  key={index}
-                  className={`aspect-square ${item.bg} flex items-center justify-center`}
-                  data-testid={`icon-feature-${index}`}
-                >
-                  {item.icon}
-                </div>
-              ))}
-            </div>
+            <SmallIconRow />
           </motion.div>
         </div>
       </div>
@@ -274,6 +258,12 @@ function AboutSection() {
 }
 
 function FeatureGrid() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+
   const blocks = [
     { size: "col-span-2 row-span-2", bg: "bg-[#7BC9A6]", content: <Fingerprint className="w-12 h-12 text-white" /> },
     { size: "col-span-1", bg: "bg-[#8B8B4B]", content: <Shield className="w-8 h-8 text-white" /> },
@@ -284,16 +274,91 @@ function FeatureGrid() {
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-1">
-      {blocks.map((block, index) => (
-        <div
-          key={index}
-          className={`${block.size} ${block.bg} aspect-square flex items-center justify-center`}
-          data-testid={`block-feature-${index}`}
-        >
-          {block.content}
-        </div>
-      ))}
+    <div ref={containerRef} className="grid grid-cols-3 gap-1">
+      {blocks.map((block, index) => {
+        const start = index * 0.08;
+        const end = start + 0.15;
+        
+        return (
+          <ScrollBlock
+            key={index}
+            scrollYProgress={scrollYProgress}
+            start={start}
+            end={end}
+            className={`${block.size} ${block.bg} aspect-square flex items-center justify-center`}
+            testId={`block-feature-${index}`}
+          >
+            {block.content}
+          </ScrollBlock>
+        );
+      })}
+    </div>
+  );
+}
+
+function ScrollBlock({ 
+  scrollYProgress, 
+  start, 
+  end, 
+  className, 
+  children, 
+  testId 
+}: { 
+  scrollYProgress: any; 
+  start: number; 
+  end: number; 
+  className: string; 
+  children: React.ReactNode; 
+  testId: string;
+}) {
+  const opacity = useTransform(scrollYProgress, [start, end, 0.7, 0.85], [0, 1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [start, end, 0.7, 0.85], [0.8, 1, 1, 0.8]);
+
+  return (
+    <motion.div
+      style={{ opacity, scale }}
+      className={className}
+      data-testid={testId}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SmallIconRow() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"]
+  });
+
+  const icons = [
+    { bg: "bg-[#2D5A4A]", icon: <Fingerprint className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#2D5A4A]", icon: <Shield className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#7BC9A6]", icon: <Lock className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#0066FF]", icon: <FileCheck className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#111]", icon: <CreditCard className="w-6 h-6 text-white" /> },
+  ];
+
+  return (
+    <div ref={containerRef} className="grid grid-cols-5 gap-2">
+      {icons.map((item, index) => {
+        const start = index * 0.1;
+        const end = start + 0.2;
+        
+        return (
+          <ScrollBlock
+            key={index}
+            scrollYProgress={scrollYProgress}
+            start={start}
+            end={end}
+            className={`aspect-square ${item.bg} flex items-center justify-center`}
+            testId={`icon-feature-${index}`}
+          >
+            {item.icon}
+          </ScrollBlock>
+        );
+      })}
     </div>
   );
 }
