@@ -85,3 +85,9 @@ Preferred communication style: Simple, everyday language.
 - Dark theme with JetBrains Mono font throughout
 - Comprehensive data-testid attributes for all interactive elements
 - Responsive design with mobile navigation menu
+- **Updated to Privacy-First KYC Bridge messaging**:
+  - Removed traditional KYC approach, replaced with "selective disclosure" verification
+  - New features: Selective Disclosure, Zero-Knowledge Attestations, Verifiable Identity Tokens
+  - Pricing tiers: Basic (no verification), Standard (selective disclosure), Enterprise (multi-attestor)
+  - Updated FAQ with privacy-focused questions
+  - Tagline: "Privacy when you want it. Compliance when you need it."

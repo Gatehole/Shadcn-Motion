@@ -27,6 +27,9 @@ import {
   Key,
   ShoppingCart,
   Eye,
+  Fingerprint,
+  FileCheck,
+  RefreshCw,
 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -131,7 +134,7 @@ function Navigation() {
 
 function HeroSection() {
   const keyValueItems = [
-    { icon: Eye, text: "No KYC for low-value cards" },
+    { icon: Eye, text: "Verify only what's necessary" },
     { icon: Key, text: "Non-custodial: your keys stay in your wallet" },
     { icon: Wallet, text: "Add to Apple/Google Pay instantly" },
   ];
@@ -161,9 +164,9 @@ function HeroSection() {
             variants={fadeInUp}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6"
           >
-            Instant virtual cards for crypto{" "}
+            Private virtual cards for crypto{" "}
             <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
-              private by default
+              verify only what matters
             </span>
           </motion.h1>
 
@@ -171,8 +174,8 @@ function HeroSection() {
             variants={fadeInUp}
             className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl mx-auto"
           >
-            Create a virtual card you can use at merchants worldwide in minutes. 
-            Keep control of your assets — non-custodial, disposable, and compliant when needed.
+            Privacy when you want it. Compliance when you need it. Create disposable virtual cards 
+            from your crypto without oversharing personal data.
           </motion.p>
 
           <motion.div
@@ -213,34 +216,34 @@ function HeroSection() {
 function FeaturesSection() {
   const features = [
     {
-      icon: Zap,
-      title: "Instant Issuance",
-      description: "Receive full card details (PAN, expiry, CVV) within minutes after on-chain payment confirmation — perfect for online purchases, subscriptions, and quick checkouts.",
+      icon: Fingerprint,
+      title: "Selective Disclosure",
+      description: "Prove only what's needed — 'over 18', 'country resident', or 'passed verification' — without sharing full identity documents. Privacy-preserving verification for higher limits.",
     },
     {
       icon: Shield,
-      title: "Privacy by Default",
-      description: "Guest mode for low-limit cards requires minimal identity. For higher limits, a clear Verified KYC flow maintains compliance without surprises.",
+      title: "Zero-Knowledge Attestations",
+      description: "Optional ZK-based proofs where trusted attesters provide cryptographic evidence of compliance without revealing underlying personal information.",
+    },
+    {
+      icon: FileCheck,
+      title: "Verifiable Identity Tokens",
+      description: "Short-lived, revocable tokens (VIT) confirm your status and limits without re-sharing documents. Privacy-aware verification that respects your data.",
     },
     {
       icon: Lock,
       title: "Non-Custodial Flow",
-      description: "Funds remain in a smart contract escrow until card issuance; the platform never holds users' private keys.",
+      description: "Funds remain in a smart contract escrow until card issuance. The platform never holds users' private keys or stores raw personal documents.",
     },
     {
       icon: Trash2,
-      title: "Disposable & Single-Use",
-      description: "Choose single-use or short-lived virtual cards to minimize risk and payment traceability.",
+      title: "Disposable Proofs",
+      description: "We store no raw PII. Only minimal verification metadata and revocation status are kept — the absolute minimum required for compliance.",
     },
     {
-      icon: Globe,
-      title: "Global Acceptance",
-      description: "Works with licensed issuing partners so cards function at online merchants and in mobile wallets across 180+ countries.",
-    },
-    {
-      icon: Wallet,
-      title: "Add-to-Wallet Support",
-      description: "Add your card to Apple Pay or Google Pay for a seamless checkout experience.",
+      icon: RefreshCw,
+      title: "Fail-Safe Refunds",
+      description: "If issuance fails due to any check, automatic refund workflows trigger immediately. You're always notified with clear next steps.",
     },
   ];
 
@@ -480,36 +483,36 @@ function BenefitsSection() {
 function PricingSection() {
   const tiers = [
     {
-      name: "Guest",
-      subtitle: "No KYC",
+      name: "Basic",
+      subtitle: "No verification",
       singleCardLimit: "Up to $250",
       monthlyCap: "$750",
       fee: "0.75% + $0.50",
       wallet: true,
       refund: "Standard processing fee",
-      kyc: "No",
+      verification: "None",
       highlighted: false,
     },
     {
-      name: "Verified",
-      subtitle: "KYC",
+      name: "Standard",
+      subtitle: "Selective disclosure",
       singleCardLimit: "Up to $5,000",
       monthlyCap: "$25,000",
       fee: "0.40% + $0.30",
       wallet: true,
       refund: "Standard processing fee",
-      kyc: "Yes",
+      verification: "Minimal claims only",
       highlighted: true,
     },
     {
       name: "Enterprise",
-      subtitle: "Custom",
+      subtitle: "Multi-attestor",
       singleCardLimit: "Custom",
       monthlyCap: "Custom",
       fee: "Volume pricing",
       wallet: true,
       refund: "Custom SLA",
-      kyc: "Yes",
+      verification: "Threshold attestations",
       highlighted: false,
     },
   ];
@@ -585,8 +588,8 @@ function PricingSection() {
                       <CheckCircle className="w-4 h-4 text-green-500" />
                     </div>
                     <div className="flex justify-between items-center py-2 border-b border-white/5">
-                      <span className="text-sm text-muted-foreground">KYC required</span>
-                      <span className="text-sm font-medium" data-testid={`text-pricing-kyc-${tier.name.toLowerCase()}`}>{tier.kyc}</span>
+                      <span className="text-sm text-muted-foreground">Verification</span>
+                      <span className="text-sm font-medium" data-testid={`text-pricing-verification-${tier.name.toLowerCase()}`}>{tier.verification}</span>
                     </div>
                   </div>
                   <Button 
@@ -610,7 +613,7 @@ function PricingSection() {
           className="mt-12 p-6 rounded-md bg-card/30 border border-white/10 text-center"
         >
           <p className="text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">Example:</span> Create a $100 Guest card → fee: $100 × 0.75% + $0.50 = <span className="text-purple-400 font-semibold">$1.25 total</span>
+            <span className="font-semibold text-foreground">Example:</span> Create a $100 Basic card → fee: $100 × 0.75% + $0.50 = <span className="text-purple-400 font-semibold">$1.25 total</span>
           </p>
           <p className="text-xs text-muted-foreground mt-2">
             Issuing partner settlement fees may apply depending on fiat pair and volume. All fees are shown before you confirm payment.
@@ -624,16 +627,20 @@ function PricingSection() {
 function FAQSection() {
   const faqs = [
     {
-      question: "Is this really no-KYC?",
-      answer: "Guest mode requires little or no KYC for small cards (up to $250). For higher limits or repeated usage, Verified KYC is required to comply with regulations.",
+      question: "How does verification work?",
+      answer: "Basic tier requires no verification for low limits. For higher limits, we use selective disclosure — you prove only what's needed (e.g., 'over 18' or 'resident of country X') without sharing full documents. Verifiable Identity Tokens confirm your status without re-sharing data.",
+    },
+    {
+      question: "Will you keep my documents?",
+      answer: "No. Raw documents are never stored. Only minimal verification metadata and revocation status are kept by the compliance provider as required by law. We fuse privacy with compliance — you control your data.",
     },
     {
       question: "Does the platform hold my funds?",
-      answer: "No. Funds are locked in a smart contract escrow until issuance. The platform does not store users' private keys or custody funds long-term.",
+      answer: "No. Funds are locked in a smart contract escrow until issuance. The platform does not store users' private keys or custody funds long-term. Automatic refunds trigger if issuance cannot complete.",
     },
     {
       question: "How long are cards valid?",
-      answer: "Default validity is 7 days. A single-use option is also available for maximum privacy.",
+      answer: "Default validity is 7 days. A single-use option is also available for maximum privacy and minimal traceability.",
     },
   ];
 
@@ -666,7 +673,7 @@ function FAQSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <Accordion type="multiple" defaultValue={["item-0", "item-1", "item-2"]} className="space-y-4">
+          <Accordion type="multiple" defaultValue={["item-0", "item-1", "item-2", "item-3"]} className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={index}
