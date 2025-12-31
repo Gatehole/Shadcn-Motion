@@ -11,7 +11,7 @@ import {
   Shield,
   Lock,
   Trash2,
-  Globe,
+  Globe as GlobeIcon,
   CreditCard,
   ArrowRight,
   Menu,
@@ -21,6 +21,12 @@ import {
   RefreshCw,
   Repeat,
   Timer,
+  Plus,
+  Wallet,
+  Zap,
+  CircleDollarSign,
+  KeyRound,
+  ShieldCheck,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -487,7 +493,7 @@ function StatsSection() {
   const stats = [
     { icon: Repeat, value: "1000+", label: "Transactions per second" },
     { icon: Timer, value: "<1s", label: "Block times" },
-    { icon: Globe, value: "180+", label: "Countries supported" },
+    { icon: GlobeIcon, value: "180+", label: "Countries supported" },
   ];
 
   return (
@@ -723,6 +729,234 @@ function PricingSection() {
             </p>
           </div>
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function GlobeSection() {
+  const [activeMarker, setActiveMarker] = useState<string | null>(null);
+  const [rotation, setRotation] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const regions = [
+    {
+      id: "north-america",
+      name: "North America",
+      x: 25, y: 35,
+      icons: [
+        { icon: CreditCard, color: "#2D5A4A", bg: "#E8F5E9" },
+        { icon: Wallet, color: "#0066FF", bg: "#E3F2FD" },
+        { icon: Shield, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: Zap, color: "#8B8B4B", bg: "#F9FBE7" },
+      ],
+    },
+    {
+      id: "europe",
+      name: "Europe",
+      x: 52, y: 28,
+      icons: [
+        { icon: Lock, color: "#2D5A4A", bg: "#E8F5E9" },
+        { icon: CircleDollarSign, color: "#7BC9A6", bg: "#E0F2F1" },
+        { icon: KeyRound, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: ShieldCheck, color: "#0066FF", bg: "#E3F2FD" },
+      ],
+    },
+    {
+      id: "mena",
+      name: "MENA",
+      x: 58, y: 42,
+      icons: [
+        { icon: CreditCard, color: "#2D5A4A", bg: "#E8F5E9" },
+        { icon: Fingerprint, color: "#0066FF", bg: "#E3F2FD" },
+        { icon: Wallet, color: "#8B8B4B", bg: "#F9FBE7" },
+        { icon: RefreshCw, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: Shield, color: "#7BC9A6", bg: "#E0F2F1" },
+      ],
+    },
+    {
+      id: "asia",
+      name: "Asia Pacific",
+      x: 78, y: 35,
+      icons: [
+        { icon: Zap, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: Lock, color: "#2D5A4A", bg: "#E8F5E9" },
+        { icon: CreditCard, color: "#0066FF", bg: "#E3F2FD" },
+        { icon: KeyRound, color: "#8B8B4B", bg: "#F9FBE7" },
+      ],
+    },
+    {
+      id: "south-america",
+      name: "South America",
+      x: 32, y: 65,
+      icons: [
+        { icon: Wallet, color: "#7BC9A6", bg: "#E0F2F1" },
+        { icon: Shield, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: CircleDollarSign, color: "#2D5A4A", bg: "#E8F5E9" },
+      ],
+    },
+  ];
+
+  useEffect(() => {
+    if (!isDragging && !activeMarker) {
+      const interval = setInterval(() => {
+        setRotation((r) => (r + 0.5) % 360);
+      }, 50);
+      return () => clearInterval(interval);
+    }
+  }, [isDragging, activeMarker]);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setStartX(e.clientX);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (isDragging) {
+      const delta = e.clientX - startX;
+      setRotation((r) => r + delta * 0.5);
+      setStartX(e.clientX);
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleMarkerClick = (region: typeof regions[0]) => {
+    setActiveMarker(activeMarker === region.id ? null : region.id);
+  };
+
+  const activeRegion = regions.find((r) => r.id === activeMarker);
+
+  return (
+    <section id="global" className="py-20 md:py-32 bg-background relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <p className="text-sm text-muted-foreground mb-4">Global Reach</p>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+              Global Reach.<br />
+              <span className="text-[#2D5A4A]">Real Impact.</span>
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 max-w-md">
+              ShadowSpend cards are accepted in 180+ countries. Click the markers to explore our presence in each region.
+            </p>
+            
+            {activeRegion && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                className="bg-white p-6 rounded-md border border-border shadow-sm"
+              >
+                <div className="flex items-center gap-2 mb-4">
+                  <h3 className="text-lg font-semibold">{activeRegion.name}</h3>
+                  <X 
+                    className="w-4 h-4 text-[#2D5A4A] cursor-pointer ml-auto" 
+                    onClick={() => setActiveMarker(null)}
+                    data-testid="button-close-region"
+                  />
+                </div>
+                <div className="grid grid-cols-5 gap-2">
+                  {activeRegion.icons.map((item, idx) => {
+                    const IconComponent = item.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className="aspect-square flex items-center justify-center rounded-md"
+                        style={{ backgroundColor: item.bg }}
+                        data-testid={`icon-region-${activeRegion.id}-${idx}`}
+                      >
+                        <IconComponent className="w-6 h-6" style={{ color: item.color }} strokeWidth={2} />
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative h-[500px] md:h-[600px] flex items-center justify-center"
+          >
+            <div
+              ref={containerRef}
+              className="relative w-[450px] h-[450px] md:w-[500px] md:h-[500px] cursor-grab active:cursor-grabbing select-none"
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              data-testid="globe-container"
+            >
+              <div 
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: "radial-gradient(circle at 30% 30%, #e8f5e9 0%, #c8e6c9 30%, #81c784 60%, #4caf50 100%)",
+                  boxShadow: "inset -30px -30px 60px rgba(0,0,0,0.15), 0 0 80px rgba(45,90,74,0.3)",
+                }}
+              />
+              
+              <svg 
+                className="absolute inset-0 w-full h-full"
+                viewBox="0 0 100 100"
+                style={{ transform: `rotateY(${rotation}deg)`, transformStyle: "preserve-3d" }}
+              >
+                <defs>
+                  <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(45,90,74,0.2)" strokeWidth="0.3"/>
+                  </pattern>
+                </defs>
+                <circle cx="50" cy="50" r="49" fill="url(#grid)" />
+                
+                <ellipse cx="50" cy="50" rx="49" ry="49" fill="none" stroke="rgba(45,90,74,0.3)" strokeWidth="0.5" />
+                <ellipse cx="50" cy="50" rx="35" ry="49" fill="none" stroke="rgba(45,90,74,0.2)" strokeWidth="0.3" />
+                <ellipse cx="50" cy="50" rx="20" ry="49" fill="none" stroke="rgba(45,90,74,0.2)" strokeWidth="0.3" />
+                <line x1="1" y1="50" x2="99" y2="50" stroke="rgba(45,90,74,0.2)" strokeWidth="0.3" />
+                <line x1="50" y1="1" x2="50" y2="99" stroke="rgba(45,90,74,0.2)" strokeWidth="0.3" />
+                
+                <path d="M 15 25 Q 20 20 30 22 L 35 30 Q 32 40 25 45 L 18 38 Q 12 32 15 25" fill="rgba(200,230,201,0.8)" stroke="rgba(45,90,74,0.4)" strokeWidth="0.5"/>
+                <path d="M 20 55 Q 25 52 30 58 L 35 70 Q 30 78 22 75 L 18 65 Q 17 60 20 55" fill="rgba(200,230,201,0.8)" stroke="rgba(45,90,74,0.4)" strokeWidth="0.5"/>
+                <path d="M 45 20 Q 55 18 60 25 L 55 35 Q 48 38 42 32 L 45 20" fill="rgba(200,230,201,0.8)" stroke="rgba(45,90,74,0.4)" strokeWidth="0.5"/>
+                <path d="M 50 45 Q 58 42 65 48 L 60 55 Q 52 58 48 52 L 50 45" fill="rgba(200,230,201,0.8)" stroke="rgba(45,90,74,0.4)" strokeWidth="0.5"/>
+                <path d="M 65 25 Q 78 22 85 35 L 80 50 Q 72 55 65 48 L 62 35 Q 62 28 65 25" fill="rgba(200,230,201,0.8)" stroke="rgba(45,90,74,0.4)" strokeWidth="0.5"/>
+                <path d="M 40 75 Q 55 72 65 80 L 55 88 Q 45 90 40 85 L 40 75" fill="rgba(200,230,201,0.8)" stroke="rgba(45,90,74,0.4)" strokeWidth="0.5"/>
+              </svg>
+
+              {regions.map((region) => (
+                <button
+                  key={region.id}
+                  className={`absolute w-8 h-8 rounded-md flex items-center justify-center cursor-pointer transition-all duration-200 shadow-lg ${
+                    activeMarker === region.id 
+                      ? "bg-[#FF6B35] scale-110" 
+                      : "bg-[#2D5A4A] hover:scale-110"
+                  }`}
+                  style={{
+                    left: `${region.x}%`,
+                    top: `${region.y}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleMarkerClick(region);
+                  }}
+                  data-testid={`marker-${region.id}`}
+                >
+                  <Plus className="w-4 h-4 text-white" strokeWidth={3} />
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -968,6 +1202,7 @@ export default function Home() {
         <AboutSection />
         <FeaturesDetailSection />
         <StatsSection />
+        <GlobeSection />
         <PricingSection />
         <FAQSection />
         <CTASection />
