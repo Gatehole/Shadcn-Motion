@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -112,17 +113,19 @@ function Navigation() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Button 
-              size="sm" 
-              className={isScrolled 
-                ? "bg-[#2D5A4A] text-white hover:bg-[#2D5A4A]/90" 
-                : "bg-white text-black hover:bg-white/90"
-              } 
-              data-testid="button-get-started"
-            >
-              Go to Dashboard
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </Button>
+            <Link href="/dashboard">
+              <Button 
+                size="sm" 
+                className={isScrolled 
+                  ? "bg-[#2D5A4A] text-white hover:bg-[#2D5A4A]/90" 
+                  : "bg-white text-black hover:bg-white/90"
+                } 
+                data-testid="button-get-started"
+              >
+                Go to Dashboard
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </Button>
+            </Link>
           </div>
 
           <Button
@@ -160,7 +163,9 @@ function Navigation() {
                 isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
               }`} onClick={() => setIsMenuOpen(false)} data-testid="link-faq-mobile">FAQ</a>
               <div className="flex flex-col gap-2 mt-2">
-                <Button className={`w-full ${isScrolled ? "bg-[#2D5A4A] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Go to Dashboard</Button>
+                <Link href="/dashboard">
+                  <Button className={`w-full ${isScrolled ? "bg-[#2D5A4A] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Go to Dashboard</Button>
+                </Link>
               </div>
             </div>
           </motion.div>

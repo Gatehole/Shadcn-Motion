@@ -77,6 +77,18 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes
 
 ### December 31, 2025
+- **Full Dashboard Web Application**:
+  - Production-grade dashboard UI with shadcn/ui Sidebar navigation
+  - **Overview Page**: Balance display (with hide/show toggle), quick actions, stats cards, recent activity panels
+  - **Cards Page**: Virtual card gallery with 3D card visualization, create card modal, freeze/unfreeze, CVV reveal, copy to clipboard
+  - **Transactions Page**: Filterable transaction table with search, type/status filters, transaction details modal
+  - **Top Up Page**: Multi-crypto support (USDT TRC20/ERC20, USDC, BTC, ETH), QR code display, quick amounts, deposit history
+  - **Settings Page**: Profile management, 2FA toggle, password change, verification levels (Basic/Standard/Premium with Selective Disclosure), notification preferences
+  - Responsive design for all dashboard pages
+  - Consistent design system matching landing page (teal accent, Inter font, light theme)
+  - Empty states with helpful CTAs for cards/transactions
+  - Route structure: /dashboard, /dashboard/cards, /dashboard/transactions, /dashboard/topup, /dashboard/settings
+
 - **Complete Visual Redesign to Plasma-Inspired Light Theme**:
   - Changed from dark theme to clean, minimal light theme
   - Font changed from JetBrains Mono to Inter sans-serif
