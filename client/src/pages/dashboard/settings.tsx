@@ -242,9 +242,9 @@ export default function SettingsPage() {
                     }`}
                     data-testid={`verification-level-${level.id}`}
                   >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
                           <h3 className="font-semibold text-lg">{level.name}</h3>
                           {level.current && (
                             <Badge className="bg-[#2D5A4A]">Current</Badge>
@@ -267,11 +267,11 @@ export default function SettingsPage() {
                             {level.requirements.map((req, i) => (
                               <li key={i} className="flex items-center gap-2 text-sm">
                                 {level.completed ? (
-                                  <CheckCircle2 className="w-4 h-4 text-green-500" />
+                                  <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
                                 ) : (
-                                  <div className="w-4 h-4 rounded-full border-2 border-muted-foreground/30" />
+                                  <div className="w-4 h-4 rounded-full border-2 border-muted-foreground/30 flex-shrink-0" />
                                 )}
-                                {req}
+                                <span className="break-words">{req}</span>
                               </li>
                             ))}
                           </ul>
@@ -279,7 +279,7 @@ export default function SettingsPage() {
                       </div>
                       {!level.completed && (
                         <Button 
-                          className={level.current ? "" : "bg-[#2D5A4A]"}
+                          className={`w-full sm:w-auto flex-shrink-0 ${level.current ? "" : "bg-[#2D5A4A]"}`}
                           variant={level.current ? "outline" : "default"}
                           data-testid={`button-verify-${level.id}`}
                         >
