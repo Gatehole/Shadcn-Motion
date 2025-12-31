@@ -1,56 +1,58 @@
-import { type User, type InsertUser, type NewsletterSubscriber, type InsertNewsletter } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type User, type InsertUser, type NewsletterSubscriber, type InsertNewsletter, users, newsletterSubscribers } from "@shared/schema";
+import { randomBytes } from "crypto";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getUserByZkId(zkId: string): Promise<User | undefined>;
+  createUser(password: string): Promise<User>;
+  verifyPassword(password: string, hash: string): Promise<boolean>;
   getNewsletterByEmail(email: string): Promise<NewsletterSubscriber | undefined>;
   createNewsletterSubscriber(data: InsertNewsletter): Promise<NewsletterSubscriber>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private newsletterSubscribers: Map<string, NewsletterSubscriber>;
+function generateZkId(): string {
+  return `zk_${randomBytes(16).toString("hex")}`;
+}
 
-  constructor() {
-    this.users = new Map();
-    this.newsletterSubscribers = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
+  async getUserByZkId(zkId: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.zkId, zkId));
+    return user;
+  }
+
+  async createUser(password: string): Promise<User> {
+    const zkId = generateZkId();
+    const hashedPassword = await bcrypt.hash(password, 10);
+    
+    const [user] = await db.insert(users).values({
+      zkId,
+      password: hashedPassword,
+    }).returning();
+    
+    return user;
+  }
+
+  async verifyPassword(password: string, hash: string): Promise<boolean> {
+    return bcrypt.compare(password, hash);
+  }
+
   async getNewsletterByEmail(email: string): Promise<NewsletterSubscriber | undefined> {
-    return Array.from(this.newsletterSubscribers.values()).find(
-      (sub) => sub.email === email,
-    );
+    const [subscriber] = await db.select().from(newsletterSubscribers).where(eq(newsletterSubscribers.email, email));
+    return subscriber;
   }
 
   async createNewsletterSubscriber(data: InsertNewsletter): Promise<NewsletterSubscriber> {
-    const id = randomUUID();
-    const subscriber: NewsletterSubscriber = {
-      ...data,
-      id,
-      subscribedAt: new Date(),
-    };
-    this.newsletterSubscribers.set(id, subscriber);
+    const [subscriber] = await db.insert(newsletterSubscribers).values(data).returning();
     return subscriber;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

@@ -77,6 +77,16 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes
 
 ### December 31, 2025
+- **ZK ID Authentication System**:
+  - Users signup with password only - unique ZK ID generated automatically (format: `zk_` + 32 hex chars)
+  - Login requires ZK ID + password - no email needed
+  - PostgreSQL session storage with express-session
+  - Password hashing with bcryptjs
+  - Protected routes redirect to /login if not authenticated
+  - Dashboard displays user's ZK ID in sidebar footer
+  - Signup success page shows ZK ID with copy-to-clipboard functionality
+  - Landing page updated with Login/Get Started buttons linking to /login and /signup
+
 - **Full Dashboard Web Application**:
   - Production-grade dashboard UI with shadcn/ui Sidebar navigation
   - **Overview Page**: Balance display (with hide/show toggle), quick actions, stats cards, recent activity panels

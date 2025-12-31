@@ -113,7 +113,20 @@ function Navigation() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Link href="/dashboard">
+            <Link href="/login">
+              <Button 
+                size="sm" 
+                variant="ghost"
+                className={isScrolled 
+                  ? "text-foreground" 
+                  : "text-white hover:bg-white/10"
+                } 
+                data-testid="button-login"
+              >
+                Login
+              </Button>
+            </Link>
+            <Link href="/signup">
               <Button 
                 size="sm" 
                 className={isScrolled 
@@ -122,7 +135,7 @@ function Navigation() {
                 } 
                 data-testid="button-get-started"
               >
-                Go to Dashboard
+                Get Started
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </Link>
@@ -163,8 +176,11 @@ function Navigation() {
                 isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
               }`} onClick={() => setIsMenuOpen(false)} data-testid="link-faq-mobile">FAQ</a>
               <div className="flex flex-col gap-2 mt-2">
-                <Link href="/dashboard">
-                  <Button className={`w-full ${isScrolled ? "bg-[#2D5A4A] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Go to Dashboard</Button>
+                <Link href="/signup">
+                  <Button className={`w-full ${isScrolled ? "bg-[#2D5A4A] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Get Started</Button>
+                </Link>
+                <Link href="/login">
+                  <Button variant="outline" className="w-full" data-testid="button-login-mobile">Login</Button>
                 </Link>
               </div>
             </div>

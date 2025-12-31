@@ -23,6 +23,7 @@ import {
   Bell,
   LogOut,
   ChevronDown,
+  KeyRound,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -33,6 +34,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import shadowSpendLogo from "@assets/Frame_1171275052_1767158590838.png";
+import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
   { title: "Overview", url: "/dashboard", icon: LayoutDashboard },
@@ -49,12 +51,19 @@ interface DashboardLayoutProps {
 function DashboardSidebar() {
   const [location] = useLocation();
   const { setOpenMobile, isMobile } = useSidebar();
+  const { user, logout } = useAuth();
 
   const handleNavClick = () => {
     if (isMobile) {
       setOpenMobile(false);
     }
   };
+
+  const handleLogout = () => {
+    logout();
+  };
+
+  const zkIdShort = user?.zkId ? `${user.zkId.slice(0, 10)}...` : "User";
 
   return (
     <Sidebar className="border-r border-border bg-white">
@@ -105,22 +114,31 @@ function DashboardSidebar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="w-full justify-start gap-2 px-2" data-testid="button-user-menu">
               <Avatar className="w-8 h-8">
-                <AvatarFallback className="bg-[#2D5A4A] text-white text-sm">U</AvatarFallback>
+                <AvatarFallback className="bg-[#2D5A4A] text-white text-sm">
+                  <KeyRound className="w-4 h-4" />
+                </AvatarFallback>
               </Avatar>
-              <div className="flex-1 text-left">
-                <p className="text-sm font-medium">User</p>
+              <div className="flex-1 text-left min-w-0">
+                <p className="text-sm font-medium truncate" data-testid="text-user-zkid">{zkIdShort}</p>
                 <p className="text-xs text-muted-foreground">Basic Plan</p>
               </div>
-              <ChevronDown className="w-4 h-4 text-muted-foreground" />
+              <ChevronDown className="w-4 h-4 text-muted-foreground flex-shrink-0" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56">
-            <DropdownMenuItem data-testid="menu-item-profile">
-              <Settings className="w-4 h-4 mr-2" />
-              Account Settings
+            <div className="px-2 py-1.5 text-xs text-muted-foreground">
+              <span className="font-medium">ZK ID:</span>
+              <p className="font-mono text-[10px] break-all mt-0.5">{user?.zkId}</p>
+            </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/settings" onClick={handleNavClick} data-testid="menu-item-profile">
+                <Settings className="w-4 h-4 mr-2" />
+                Account Settings
+              </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive" data-testid="menu-item-logout">
+            <DropdownMenuItem className="text-destructive" onClick={handleLogout} data-testid="menu-item-logout">
               <LogOut className="w-4 h-4 mr-2" />
               Sign Out
             </DropdownMenuItem>
