@@ -546,33 +546,60 @@ function PricingSection() {
   const tiers = [
     {
       name: "Basic",
-      subtitle: "No verification",
+      subtitle: "Perfect for trying out",
+      description: "No verification required. Get started instantly with low limits.",
       singleCardLimit: "Up to $250",
       monthlyCap: "$750",
       fee: "0.75%",
       feeExtra: "+ $0.50",
-      verification: "None",
+      features: [
+        { text: "Single-card limit: Up to $250", included: true },
+        { text: "Monthly cap: $750", included: true },
+        { text: "No verification required", included: true },
+        { text: "7-day card validity", included: true },
+        { text: "Apple/Google Pay", included: true },
+        { text: "Priority support", included: false },
+      ],
       highlighted: false,
+      badge: null,
     },
     {
       name: "Standard",
-      subtitle: "Selective disclosure",
+      subtitle: "Most popular choice",
+      description: "Selective disclosure for higher limits with privacy preserved.",
       singleCardLimit: "Up to $5,000",
       monthlyCap: "$25,000",
       fee: "0.40%",
       feeExtra: "+ $0.30",
-      verification: "Minimal claims only",
+      features: [
+        { text: "Single-card limit: Up to $5,000", included: true },
+        { text: "Monthly cap: $25,000", included: true },
+        { text: "Selective disclosure only", included: true },
+        { text: "30-day card validity", included: true },
+        { text: "Apple/Google Pay", included: true },
+        { text: "Priority support", included: true },
+      ],
       highlighted: true,
+      badge: "Most Popular",
     },
     {
       name: "Enterprise",
-      subtitle: "Multi-attestor",
+      subtitle: "For high-volume users",
+      description: "Custom limits with multi-attestor verification for maximum trust.",
       singleCardLimit: "Custom",
       monthlyCap: "Custom",
       fee: "Volume",
       feeExtra: "pricing",
-      verification: "Threshold attestations",
+      features: [
+        { text: "Custom single-card limits", included: true },
+        { text: "Custom monthly cap", included: true },
+        { text: "Threshold attestations", included: true },
+        { text: "Flexible card validity", included: true },
+        { text: "Apple/Google Pay", included: true },
+        { text: "Dedicated account manager", included: true },
+      ],
       highlighted: false,
+      badge: null,
     },
   ];
 
@@ -583,15 +610,18 @@ function PricingSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-16 text-center"
         >
           <p className="text-sm text-muted-foreground mb-4">Pricing</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
             Simple, transparent pricing
           </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Choose the plan that fits your needs. No hidden fees, no surprises.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {tiers.map((tier, index) => (
             <motion.div
               key={index}
@@ -599,50 +629,79 @@ function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className={`p-6 ${tier.highlighted ? "bg-[#2D5A4A] text-white" : "bg-white"}`}
+              className={`relative p-8 rounded-md ${tier.highlighted ? "bg-[#2D5A4A] text-white ring-2 ring-[#2D5A4A] ring-offset-4" : "bg-white"}`}
               data-testid={`card-pricing-${tier.name.toLowerCase()}`}
             >
-              <div className="mb-6">
-                <h3 className="text-xl font-semibold mb-1" data-testid={`text-pricing-name-${tier.name.toLowerCase()}`}>
+              {tier.badge && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="bg-[#FF6B35] text-white text-xs font-semibold px-4 py-1 rounded-full">
+                    {tier.badge}
+                  </span>
+                </div>
+              )}
+
+              <div className="mb-8">
+                <h3 className="text-2xl font-bold mb-2" data-testid={`text-pricing-name-${tier.name.toLowerCase()}`}>
                   {tier.name}
                 </h3>
-                <p className={`text-sm ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
+                <p className={`text-sm mb-4 ${tier.highlighted ? "text-white/80" : "text-muted-foreground"}`}>
                   {tier.subtitle}
                 </p>
-              </div>
-
-              <div className="mb-6">
-                <span className="text-4xl font-bold" data-testid={`text-pricing-fee-${tier.name.toLowerCase()}`}>
-                  {tier.fee}
-                </span>
-                <span className={`text-sm ml-1 ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
-                  {tier.feeExtra}
-                </span>
-                <p className={`text-sm mt-1 ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
-                  per issuance
+                <p className={`text-sm ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
+                  {tier.description}
                 </p>
               </div>
 
-              <div className="space-y-3 mb-6">
-                <div className={`flex justify-between py-2 border-b ${tier.highlighted ? "border-white/20" : "border-border"}`}>
-                  <span className={`text-sm ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>Single-card limit</span>
-                  <span className="text-sm font-medium" data-testid={`text-pricing-limit-${tier.name.toLowerCase()}`}>{tier.singleCardLimit}</span>
+              <div className="mb-8">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-5xl font-bold" data-testid={`text-pricing-fee-${tier.name.toLowerCase()}`}>
+                    {tier.fee}
+                  </span>
+                  <span className={`text-lg ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
+                    {tier.feeExtra}
+                  </span>
                 </div>
-                <div className={`flex justify-between py-2 border-b ${tier.highlighted ? "border-white/20" : "border-border"}`}>
-                  <span className={`text-sm ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>Monthly cap</span>
-                  <span className="text-sm font-medium" data-testid={`text-pricing-cap-${tier.name.toLowerCase()}`}>{tier.monthlyCap}</span>
-                </div>
-                <div className={`flex justify-between py-2 border-b ${tier.highlighted ? "border-white/20" : "border-border"}`}>
-                  <span className={`text-sm ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>Verification</span>
-                  <span className="text-sm font-medium" data-testid={`text-pricing-verification-${tier.name.toLowerCase()}`}>{tier.verification}</span>
-                </div>
+                <p className={`text-sm mt-2 ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
+                  per card issuance
+                </p>
+              </div>
+
+              <div className="space-y-4 mb-8">
+                {tier.features.map((feature, featureIndex) => (
+                  <div key={featureIndex} className="flex items-start gap-3">
+                    <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                      feature.included 
+                        ? tier.highlighted ? "bg-white/20" : "bg-[#2D5A4A]/10"
+                        : "bg-gray-200"
+                    }`}>
+                      {feature.included ? (
+                        <svg className={`w-3 h-3 ${tier.highlighted ? "text-white" : "text-[#2D5A4A]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      ) : (
+                        <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      )}
+                    </div>
+                    <span className={`text-sm ${
+                      feature.included 
+                        ? tier.highlighted ? "text-white" : "text-foreground"
+                        : "text-muted-foreground line-through"
+                    }`}>
+                      {feature.text}
+                    </span>
+                  </div>
+                ))}
               </div>
 
               <Button 
+                size="lg"
                 className={`w-full ${tier.highlighted ? "bg-white text-[#2D5A4A] hover:bg-white/90" : "bg-[#2D5A4A] text-white hover:bg-[#2D5A4A]/90"}`}
                 data-testid={`button-pricing-${tier.name.toLowerCase()}`}
               >
                 Get Started
+                <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </motion.div>
           ))}
@@ -653,11 +712,16 @@ function PricingSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="mt-8 text-center"
+          className="mt-12 text-center"
         >
-          <p className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Example:</span> Create a $100 Basic card → fee: $100 × 0.75% + $0.50 = <span className="font-semibold text-[#2D5A4A]">$1.25 total</span>
-          </p>
+          <div className="bg-white p-6 rounded-md inline-block">
+            <p className="text-sm text-muted-foreground mb-2">
+              <span className="font-semibold text-foreground">Example calculation:</span>
+            </p>
+            <p className="text-lg">
+              Create a $100 Basic card: $100 x 0.75% + $0.50 = <span className="font-bold text-[#2D5A4A]">$1.25 total</span>
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>
