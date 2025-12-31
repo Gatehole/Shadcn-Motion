@@ -180,14 +180,50 @@ function Navigation() {
   );
 }
 
+function BlinkingGrid() {
+  const [cells, setCells] = useState<{ id: number; opacity: number; delay: number }[]>([]);
+  
+  useEffect(() => {
+    const gridCells = [];
+    const cols = 20;
+    const rows = 12;
+    for (let i = 0; i < cols * rows; i++) {
+      gridCells.push({
+        id: i,
+        opacity: Math.random() * 0.3 + 0.05,
+        delay: Math.random() * 5,
+      });
+    }
+    setCells(gridCells);
+  }, []);
+
+  return (
+    <div className="absolute inset-0 grid grid-cols-[repeat(20,1fr)] grid-rows-[repeat(12,1fr)] gap-1 p-2">
+      {cells.map((cell) => (
+        <motion.div
+          key={cell.id}
+          className="rounded-sm bg-[#2D5A4A]"
+          initial={{ opacity: cell.opacity }}
+          animate={{ 
+            opacity: [cell.opacity, cell.opacity + 0.4, cell.opacity],
+          }}
+          transition={{
+            duration: 2 + Math.random() * 2,
+            repeat: Infinity,
+            delay: cell.delay,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center">
-      <div 
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60" />
+    <section className="relative min-h-screen flex items-center justify-center bg-[#0a0a0a] overflow-hidden">
+      <BlinkingGrid />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/40" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-8 text-center">
         <motion.div
