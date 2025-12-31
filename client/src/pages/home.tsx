@@ -507,7 +507,7 @@ function StatsSection() {
                   data-testid={`stat-${index}`}
                 >
                   <div className="w-10 h-10 border border-border flex items-center justify-center mb-4">
-                    <stat.icon className="w-5 h-5 text-foreground" />
+                    <stat.icon className="w-5 h-5 text-foreground" strokeWidth={2.5} />
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-1" data-testid={`text-stat-value-${index}`}>
                     {stat.value}
