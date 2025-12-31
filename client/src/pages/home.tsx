@@ -22,7 +22,7 @@ import {
   Repeat,
   Timer,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -48,35 +48,78 @@ const staggerContainer = {
 
 function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const heroHeight = window.innerHeight * 0.8;
+      setIsScrolled(scrollY > heroHeight);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <motion.header
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="fixed top-0 left-0 right-0 z-50"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled 
+          ? "bg-white border-b border-border shadow-sm" 
+          : ""
+      }`}
     >
       <nav className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="flex items-center justify-between gap-4 h-16 md:h-20">
           <a href="#" className="flex items-center gap-2" data-testid="link-logo">
-            <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+              isScrolled 
+                ? "bg-[#2D5A4A]" 
+                : "bg-white/10 backdrop-blur-sm border border-white/20"
+            }`}>
               <CreditCard className="w-4 h-4 text-white" />
             </div>
-            <span className="text-lg font-semibold text-white">ShadowSpend</span>
+            <span className={`text-lg font-semibold transition-colors ${
+              isScrolled ? "text-foreground" : "text-white"
+            }`}>ShadowSpend</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-features">Features</a>
-            <a href="#how-it-works" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-how-it-works">How It Works</a>
-            <a href="#pricing" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-pricing">Pricing</a>
-            <a href="#faq" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-faq">FAQ</a>
+            <a href="#features" className={`text-sm transition-colors ${
+              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+            }`} data-testid="link-features">Features</a>
+            <a href="#how-it-works" className={`text-sm transition-colors ${
+              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+            }`} data-testid="link-how-it-works">How It Works</a>
+            <a href="#pricing" className={`text-sm transition-colors ${
+              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+            }`} data-testid="link-pricing">Pricing</a>
+            <a href="#faq" className={`text-sm transition-colors ${
+              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+            }`} data-testid="link-faq">FAQ</a>
           </div>
 
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm" className="text-white hover:bg-white/10" data-testid="button-login">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className={isScrolled ? "" : "text-white hover:bg-white/10"} 
+              data-testid="button-login"
+            >
               Log In
             </Button>
-            <Button size="sm" className="bg-white text-black hover:bg-white/90" data-testid="button-get-started">
+            <Button 
+              size="sm" 
+              className={isScrolled 
+                ? "bg-[#2D5A4A] text-white hover:bg-[#2D5A4A]/90" 
+                : "bg-white text-black hover:bg-white/90"
+              } 
+              data-testid="button-get-started"
+            >
               Go to Dashboard
               <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
@@ -85,7 +128,7 @@ function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-white hover:bg-white/10"
+            className={`md:hidden ${isScrolled ? "" : "text-white hover:bg-white/10"}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             data-testid="button-mobile-menu"
             aria-label="Toggle menu"
@@ -99,16 +142,26 @@ function Navigation() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden pb-6 pt-4 bg-black/80 backdrop-blur-lg rounded-md mt-2"
+            className={`md:hidden pb-6 pt-4 rounded-md mt-2 ${
+              isScrolled ? "bg-white border border-border" : "bg-black/80 backdrop-blur-lg"
+            }`}
           >
             <div className="flex flex-col gap-4 px-4">
-              <a href="#features" className="text-sm text-white/80 hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)} data-testid="link-features-mobile">Features</a>
-              <a href="#how-it-works" className="text-sm text-white/80 hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)} data-testid="link-how-it-works-mobile">How It Works</a>
-              <a href="#pricing" className="text-sm text-white/80 hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)} data-testid="link-pricing-mobile">Pricing</a>
-              <a href="#faq" className="text-sm text-white/80 hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)} data-testid="link-faq-mobile">FAQ</a>
+              <a href="#features" className={`text-sm transition-colors ${
+                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-features-mobile">Features</a>
+              <a href="#how-it-works" className={`text-sm transition-colors ${
+                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-how-it-works-mobile">How It Works</a>
+              <a href="#pricing" className={`text-sm transition-colors ${
+                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-pricing-mobile">Pricing</a>
+              <a href="#faq" className={`text-sm transition-colors ${
+                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-faq-mobile">FAQ</a>
               <div className="flex flex-col gap-2 mt-2">
-                <Button variant="outline" className="w-full border-white/20 text-white" data-testid="button-login-mobile">Log In</Button>
-                <Button className="w-full bg-white text-black" data-testid="button-get-started-mobile">Go to Dashboard</Button>
+                <Button variant="outline" className={`w-full ${isScrolled ? "" : "border-white/20 text-white"}`} data-testid="button-login-mobile">Log In</Button>
+                <Button className={`w-full ${isScrolled ? "bg-[#2D5A4A] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Go to Dashboard</Button>
               </div>
             </div>
           </motion.div>

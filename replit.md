@@ -18,8 +18,8 @@ Preferred communication style: Simple, everyday language.
 - **Component Library**: shadcn/ui (Radix UI primitives with custom styling)
 - **Animations**: Framer Motion
 - **Forms**: React Hook Form with Zod validation
-- **Typography**: JetBrains Mono (monospace) for technical credibility
-- **Theme**: Dark mode by default, designed for crypto/fintech aesthetic
+- **Typography**: Inter (clean sans-serif) for modern professional aesthetic
+- **Theme**: Light mode with Plasma-inspired design - white background, teal (#2D5A4A) accent, colorful feature blocks
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express
@@ -77,17 +77,21 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes
 
 ### December 31, 2025
-- Created complete ShadowSpend marketing website landing page
-- Implemented all sections: Navigation, Hero, Features, How It Works, Benefits, Pricing, FAQ, CTA, Footer
-- Added Framer Motion animations for smooth UI transitions
-- Configured SEO meta tags (title, description, Open Graph, Twitter cards)
-- Newsletter subscription API endpoint with in-memory storage
-- Dark theme with JetBrains Mono font throughout
-- Comprehensive data-testid attributes for all interactive elements
-- Responsive design with mobile navigation menu
-- **Updated to Privacy-First KYC Bridge messaging**:
-  - Removed traditional KYC approach, replaced with "selective disclosure" verification
-  - New features: Selective Disclosure, Zero-Knowledge Attestations, Verifiable Identity Tokens
+- **Complete Visual Redesign to Plasma-Inspired Light Theme**:
+  - Changed from dark theme to clean, minimal light theme
+  - Font changed from JetBrains Mono to Inter sans-serif
+  - Primary accent color: Deep teal (#2D5A4A)
+  - Color block accents: Mint (#7BC9A6), Olive (#8B8B4B), Orange (#FF6B35), Blue (#0066FF)
+  - Navigation: Scroll-responsive header (transparent over hero, white background when scrolled)
+  - Hero: Full-bleed cityscape background image with dark gradient wash
+  - Features: Colorful block grid layout with icons on colored backgrounds
+  - Stats: Large bold numbers with $0 fees visual block
+  - Pricing: Clean cards with highlighted Standard tier in teal
+  - Newsletter: Teal background section with decorative color blocks
+  - Footer: Multi-column layout with system status indicator
+  - All content preserved from previous version
+  - Responsive design for all breakpoints
+- **Privacy-First KYC Bridge messaging**:
+  - Selective Disclosure, Zero-Knowledge Attestations, Verifiable Identity Tokens
   - Pricing tiers: Basic (no verification), Standard (selective disclosure), Enterprise (multi-attestor)
-  - Updated FAQ with privacy-focused questions
   - Tagline: "Privacy when you want it. Compliance when you need it."
