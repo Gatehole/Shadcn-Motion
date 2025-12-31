@@ -738,12 +738,11 @@ function PricingSection() {
 }
 
 function RotatingGlobe() {
-  const meshRef = useRef<THREE.Mesh>(null);
   const groupRef = useRef<THREE.Group>(null);
 
-  useFrame((state) => {
+  useFrame(() => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += 0.002;
+      groupRef.current.rotation.y += 0.001;
     }
   });
 
@@ -759,10 +758,10 @@ function RotatingGlobe() {
 
   const generateLatitudeLines = () => {
     const lines = [];
-    for (let lat = -60; lat <= 60; lat += 30) {
+    for (let lat = -75; lat <= 75; lat += 15) {
       const points = [];
-      for (let lon = 0; lon <= 360; lon += 5) {
-        points.push(latLongToVector3(lat, lon, 1.01));
+      for (let lon = 0; lon <= 360; lon += 3) {
+        points.push(latLongToVector3(lat, lon, 1.001));
       }
       lines.push(points);
     }
@@ -771,42 +770,69 @@ function RotatingGlobe() {
 
   const generateLongitudeLines = () => {
     const lines = [];
-    for (let lon = 0; lon < 360; lon += 30) {
+    for (let lon = 0; lon < 360; lon += 15) {
       const points = [];
-      for (let lat = -90; lat <= 90; lat += 5) {
-        points.push(latLongToVector3(lat, lon, 1.01));
+      for (let lat = -90; lat <= 90; lat += 3) {
+        points.push(latLongToVector3(lat, lon, 1.001));
       }
       lines.push(points);
     }
     return lines;
   };
 
+  const generateContinent = (coords: number[][]) => {
+    return coords.map(([lat, lon]) => latLongToVector3(lat, lon, 1.002));
+  };
+
+  const northAmerica = generateContinent([
+    [70, -170], [72, -140], [70, -100], [60, -95], [55, -80], [45, -75],
+    [40, -70], [30, -80], [25, -80], [20, -100], [15, -90], [20, -105],
+    [25, -110], [30, -115], [35, -120], [45, -125], [50, -130], [60, -140],
+    [65, -165], [70, -170]
+  ]);
+
+  const europe = generateContinent([
+    [70, -10], [72, 25], [70, 40], [60, 30], [55, 20], [50, 5],
+    [45, 0], [40, -10], [35, -10], [40, 5], [45, 10], [50, 15],
+    [55, 10], [60, 5], [65, 0], [70, -10]
+  ]);
+
+  const africa = generateContinent([
+    [35, -10], [30, 30], [10, 50], [-5, 40], [-35, 20], [-35, 15],
+    [-20, 10], [-5, 5], [5, -5], [15, -15], [25, -15], [35, -10]
+  ]);
+
+  const asia = generateContinent([
+    [70, 40], [75, 100], [70, 170], [50, 140], [35, 135], [20, 120],
+    [10, 105], [5, 95], [20, 75], [30, 70], [40, 50], [50, 40],
+    [60, 30], [70, 40]
+  ]);
+
+  const australia = generateContinent([
+    [-10, 140], [-15, 150], [-25, 153], [-35, 150], [-38, 145],
+    [-35, 135], [-30, 115], [-20, 115], [-12, 130], [-10, 140]
+  ]);
+
+  const southAmerica = generateContinent([
+    [10, -75], [5, -55], [-5, -35], [-20, -40], [-35, -55], [-55, -70],
+    [-50, -75], [-40, -73], [-30, -70], [-20, -70], [-5, -80], [5, -80], [10, -75]
+  ]);
+
   const markerPositions = [
-    { lat: 40, lon: -74, color: "#2D5A4A" },
-    { lat: 51, lon: 0, color: "#2D5A4A" },
-    { lat: 25, lon: 55, color: "#FF6B35" },
-    { lat: 35, lon: 139, color: "#2D5A4A" },
-    { lat: -23, lon: -46, color: "#2D5A4A" },
+    { lat: 50, lon: -5, color: "#2D5A4A" },
+    { lat: 40, lon: 70, color: "#2D5A4A" },
+    { lat: 30, lon: 120, color: "#2D5A4A" },
+    { lat: 60, lon: 140, color: "#2D5A4A" },
+    { lat: -30, lon: -50, color: "#2D5A4A" },
   ];
 
   return (
     <group ref={groupRef}>
-      <Sphere args={[1, 64, 64]} ref={meshRef}>
-        <meshStandardMaterial
-          color="#e8f5e9"
-          metalness={0.1}
-          roughness={0.8}
+      <Sphere args={[1, 64, 64]}>
+        <meshBasicMaterial
+          color="#ffffff"
           transparent
-          opacity={0.95}
-        />
-      </Sphere>
-      
-      <Sphere args={[1.15, 32, 32]}>
-        <meshStandardMaterial
-          color="#2D5A4A"
-          transparent
-          opacity={0.1}
-          side={THREE.BackSide}
+          opacity={0.3}
         />
       </Sphere>
 
@@ -814,10 +840,8 @@ function RotatingGlobe() {
         <Line
           key={`lat-${i}`}
           points={points}
-          color="#2D5A4A"
-          lineWidth={0.5}
-          transparent
-          opacity={0.3}
+          color="#d0d0d0"
+          lineWidth={0.8}
         />
       ))}
 
@@ -825,20 +849,27 @@ function RotatingGlobe() {
         <Line
           key={`lon-${i}`}
           points={points}
-          color="#2D5A4A"
-          lineWidth={0.5}
-          transparent
-          opacity={0.3}
+          color="#d0d0d0"
+          lineWidth={0.8}
         />
       ))}
 
+      <Line points={northAmerica} color="#c8c8c8" lineWidth={1} />
+      <Line points={europe} color="#c8c8c8" lineWidth={1} />
+      <Line points={africa} color="#c8c8c8" lineWidth={1} />
+      <Line points={asia} color="#c8c8c8" lineWidth={1} />
+      <Line points={australia} color="#c8c8c8" lineWidth={1} />
+      <Line points={southAmerica} color="#c8c8c8" lineWidth={1} />
+
       {markerPositions.map((marker, i) => {
-        const pos = latLongToVector3(marker.lat, marker.lon, 1.05);
+        const pos = latLongToVector3(marker.lat, marker.lon, 1.02);
         return (
-          <mesh key={i} position={pos}>
-            <boxGeometry args={[0.08, 0.08, 0.08]} />
-            <meshStandardMaterial color={marker.color} />
-          </mesh>
+          <group key={i} position={pos}>
+            <mesh>
+              <boxGeometry args={[0.06, 0.06, 0.01]} />
+              <meshBasicMaterial color={marker.color} />
+            </mesh>
+          </group>
         );
       })}
     </group>
@@ -887,7 +918,7 @@ function PrivacySection() {
   const activePrivacy = privacyFeatures.find((f) => f.id === activeFeature);
 
   return (
-    <section id="privacy" className="py-20 md:py-32 bg-[#F5F5F5] relative overflow-hidden">
+    <section id="privacy" className="py-20 md:py-32 bg-background relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div
