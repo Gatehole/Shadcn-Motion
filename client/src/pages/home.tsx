@@ -985,7 +985,7 @@ function PrivacySection() {
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative h-[500px] md:h-[600px] flex items-center justify-center"
+            className="relative h-[350px] md:h-[500px] flex items-center justify-center"
           >
             <div className="w-full h-full" data-testid="globe-canvas">
               <Canvas
@@ -1004,12 +1004,6 @@ function PrivacySection() {
                   maxPolarAngle={(2 * Math.PI) / 3}
                 />
               </Canvas>
-            </div>
-            
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center">
-              <p className="text-sm text-muted-foreground">
-                Drag to rotate the globe
-              </p>
             </div>
           </motion.div>
         </div>
